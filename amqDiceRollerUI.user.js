@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Dice Roller UI
 // @namespace    https://github.com/TheJoseph98
-// @version      1.3
+// @version      1.4
 // @description  Adds a window where you can roll dice
 // @author       TheJoseph98
 // @match        https://animemusicquiz.com/*
@@ -86,8 +86,6 @@ function createDiceWindow() {
 
     diceWindow.panels[2].panel.append($(`<span id="diceChoice"></span>`));
 
-    let oldWidth = $("#qpOptionContainer").width();
-    $("#qpOptionContainer").width(oldWidth + 35);
     $("#qpOptionContainer > div").append($(`<div id="qpDiceRoll" class="clickAble qpOption"><i aria-hidden="true" class="fa fa-cube qpMenuItem"></i></div>`)
         .click(function () {
             if(diceWindow.isVisible()) {

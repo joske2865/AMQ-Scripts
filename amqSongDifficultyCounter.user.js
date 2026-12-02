@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Song Difficulty Counter
 // @namespace    https://github.com/TheJoseph98
-// @version      1.5
+// @version      1.6
 // @description  Counts the songs by individual difficulty, per song type
 // @author       TheJoseph98
 // @grant        GM_xmlhttpRequest
@@ -68,7 +68,6 @@ let hostGameListener;
 let joinGameListener;
 let spectateGameListener;
 
-let buttonHidden = false;
 
 function createSongCounterModal() {
     let buttonHTML = $(`
@@ -351,24 +350,14 @@ function initializeRanges() {
     curType = 0;
 }
 
+// show both counting controls when counting starts
 function showCounterButton() {
-    $("#lbCounterButton").show();
-    if (buttonHidden) {
-        let oldWidth = $("#qpOptionContainer").width();
-        $("#qpOptionContainer").width(oldWidth + 35);
-        $("#qpStopCounter").show();
-        buttonHidden = false;
-    }
+    $("#lbCounterButton, #qpStopCounter").show();
 }
 
+// hide both counting controls when counting stops
 function hideCounterButton() {
-    $("#lbCounterButton").hide();
-    if (!buttonHidden) {
-        let oldWidth = $("#qpOptionContainer").width();
-        $("#qpOptionContainer").width(oldWidth - 35);
-        $("#qpStopCounter").hide();
-        buttonHidden = true;
-    }
+    $("#lbCounterButton, #qpStopCounter").hide();
 }
 
 // open the counter modal window
@@ -882,8 +871,6 @@ function setup() {
     createSongCounterModal();
 
     // stop counting button
-    let oldWidth = $("#qpOptionContainer").width();
-    $("#qpOptionContainer").width(oldWidth + 35);
     $("#qpOptionContainer > div").append($("<div></div>")
         .attr("id", "qpStopCounter")
         .attr("class", "clickAble qpOption")

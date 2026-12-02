@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Rewards Tracker
 // @namespace    https://github.com/TheJoseph98
-// @version      1.2
+// @version      1.3
 // @description  Tracks rewards gained per hour such as xp, notes and tickets
 // @author       TheJoseph98
 // @match        https://animemusicquiz.com/*
@@ -178,8 +178,6 @@ function setup() {
         )
     )
 
-    let oldWidth = $("#qpOptionContainer").width();
-    $("#qpOptionContainer").width(oldWidth + 35);
     $("#qpOptionContainer > div").append($(`<div id="qpResultsTracker" class="clickAble qpOption"><i aria-hidden="true" class="fa fa-line-chart qpMenuItem"></i></div>`)
         .click(() => {
             if (trackerWindow.isVisible()) {

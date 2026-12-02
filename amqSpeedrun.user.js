@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Speedrun
 // @namespace    https://github.com/TheJoseph98
-// @version      1.3
+// @version      1.4
 // @description  Tracks guess times for each song, including total and average times
 // @author       TheJoseph98
 // @match        https://animemusicquiz.com/*
@@ -36,8 +36,6 @@ let answerSubmitTime = 0;
 let autoSubmitFlag = true;
 let speedrunWindow;
 
-let oldWidth = $("#qpOptionContainer").width();
-$("#qpOptionContainer").width(oldWidth + 35);
 $("#qpOptionContainer > div").append($(`<div id="qpSpeedrun" class="clickAble qpOption"><i aria-hidden="true" class="fa fa-clock-o qpMenuItem"></i></div>`)
     .click(() => {
         if (speedrunWindow.isVisible()) {

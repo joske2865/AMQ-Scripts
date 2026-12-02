@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AMQ Song List UI
 // @namespace    https://github.com/joske2865
-// @version      3.8
+// @version      3.9
 // @description  Adds a song list window, accessible with a button below song info while in quiz, each song in the list is clickable for extra information
 // @author       Joske
 // @match        https://animemusicquiz.com/*
@@ -228,8 +228,6 @@ function createListWindow() {
       trigger: 'hover',
     });
 
-  let oldWidth = $('#qpOptionContainer').width();
-  $('#qpOptionContainer').width(oldWidth + 35);
   $('#qpOptionContainer > div').append(listWindowOpenButton);
 
   listWindow.body.attr('id', 'listWindowBody');
@@ -2003,9 +2001,6 @@ function setup() {
         }
         .fromListHidden {
             width: 100%;
-        }
-        #qpOptionContainer {
-            z-index: 10;
         }
         #qpSongListButton {
             width: 30px;
