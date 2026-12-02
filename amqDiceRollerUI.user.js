@@ -21,7 +21,6 @@ let loadInterval = setInterval(() => {
     }
 }, 500);
 
-const version = "1.3";
 let diceRolls = {};
 let diceWindow;
 let diceManagerWindow;
@@ -299,7 +298,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Dice Roller UI",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqDiceRollerUI.user.js",
         description: `
             <p>Adds a window where you can select a dice and roll a random value associated with that dice</p>

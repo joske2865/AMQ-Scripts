@@ -20,7 +20,6 @@ let loadInterval = setInterval(() => {
     }
 }, 500);
 
-const version = "1.2";
 let scoreboardReady = false;
 let playerDataReady = false;
 let playerData = {};
@@ -121,7 +120,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Rig Tracker Lite",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqRigTrackerLite.user.js",
         description: `
             <p>Counts how many times a certain player's list has appeared in a quiz and displays it next to each person's score</p>

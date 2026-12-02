@@ -22,7 +22,6 @@ let loadInterval = setInterval(() => {
     }
 }, 500);
 
-const version = "1.5";
 let counting = false; // counting currently active
 let countingAdvanced = false; // counting currently active by years
 let autoCountAdvanced = false; // auto counting by years for 100+ songs active
@@ -974,7 +973,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Song Difficulty Counter",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqSongDifficultyCounter.user.js",
         description: `
             <p>Adds a counting tool that automatically counts the number of songs on each difficulty</p>

@@ -20,7 +20,6 @@ let loadInterval = setInterval(() => {
     }
 }, 500);
 
-const version = "1.3";
 
 function getRandomIntInclusive(min, max) {
     min = Math.ceil(min);
@@ -51,7 +50,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Dice Roller",
         author: "Anopob & TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqDiceRoller.user.js",
         description: `
             <p>Adds a dice roller to AMQ. To roll, type "/roll #" in chat (# can be any number). You will receive a random number between 1 and the selected number</p>

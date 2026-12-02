@@ -20,7 +20,6 @@ let loadInterval = setInterval(() => {
     }
 }, 500);
 
-const version = "1.5";
 
 function setup() {
     let gameChatNode = document.getElementById("gcMessageContainer");
@@ -64,7 +63,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Chat Timestamps",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqChatTimestamps.user.js",
         description: `<p>Adds a timestamp to chat messages indicating when the message was sent, this is based on your local system time</p>`
     });

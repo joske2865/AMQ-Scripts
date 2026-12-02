@@ -21,7 +21,6 @@ let loadInterval = setInterval(() => {
     }
 }, 500);
 
-const version = "1.3";
 let fastestGuess = 999999;
 let slowestGuess = 0;
 let totalTime = 0;
@@ -297,7 +296,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Speedrun",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqSpeedrun.user.js",
         description: `
             <p>Adds a new window which can be accessed by clicking the clock icon in the top right while in a quiz which tracks how fast you guessed each song, including total time, average time, fastest time and more</p>

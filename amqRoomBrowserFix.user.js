@@ -12,7 +12,6 @@
 // ==/UserScript==
 
 if (typeof Listener === "undefined") return;
-const version = "2.3";
 
 let loadInterval = setInterval(() => {
     if ($("#loadingScreen").hasClass("hidden")) {
@@ -32,7 +31,7 @@ function setup() {
 AMQ_addScriptData({
     name: "AMQ Room Browser Borgar Placement",
     author: "TheJoseph98",
-    version: version,
+    version: GM_info.script.version,
     link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqRoomBrowserFix.user.js",
     description: `<p>Moves the "All Settings Menu" icon on room browsers to keep the height consistent</p>`
 });

@@ -20,7 +20,6 @@ let loadInterval = setInterval(() => {
     }
 }, 500);
 
-const version = "1.6";
 let scoreboardReady = false;
 let playerDataReady = false;
 let returningToLobby = false;
@@ -668,7 +667,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Rig Tracker",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqRigTracker.user.js",
         description: `
             <p>Rig tracker for AMQ counts how many times a certain player's list has appeared in a quiz, mainly created for AMQ League games to reduce the need for dedicated players who track the rig</p>

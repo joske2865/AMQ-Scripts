@@ -13,11 +13,10 @@
 
 if (!window.setupDocumentDone) return;
 
-const version = "0.9";
 const SCRIPT_INFO = {
         name: "AMQ Solo Chat Block",
         author: "RivenSkaye & TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/TheJoseph98/AMQ-Scripts/raw/master/test/amqSoloChatBlocker.user.js",
         description: `
             <p>Hides the chat in Solo rooms, since it's useless anyway. Also allows for killing Ranked chat</p>

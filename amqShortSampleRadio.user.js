@@ -14,11 +14,10 @@
 
 if (typeof Listener === "undefined") return;
 
-const version = "1.5";
 const SCRIPT_INFO = {
         name: "AMQ Short Sample Radio",
         author: "RivenSkaye",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqShortSampleRadio.user.js",
         description: `
             <p>Plays all 5 second samples in your list between difficulty settings 10% - 100% until there is nothing left.</p>

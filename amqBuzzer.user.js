@@ -20,7 +20,6 @@ let loadInterval = setInterval(() => {
     }
 }, 500);
 
-const version = "1.3";
 let songStartTime = 0;
 let buzzerTime = 0;
 let isPlayer = false;
@@ -105,7 +104,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Buzzer",
         author: "TheJoseph98 & Anopob",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqBuzzer.user.js",
         description: `
             <p>Adds a buzzer to AMQ, you activate it by pressing the Enter key in the empty answer field</p>

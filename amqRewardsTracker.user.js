@@ -21,7 +21,6 @@ let loadInterval = setInterval(() => {
     }
 }, 500);
 
-const version = "1.2";
 let startXP;
 let startNotes;
 let startTickets;
@@ -205,7 +204,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Rewards Tracker",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqRewardsTracker.user.js",
         description: `
             <p>Adds a new window where you can start or stop a tracker which counts how much XP, notes and tickets you gained since starting and calculates approximate gains per hour.</p>

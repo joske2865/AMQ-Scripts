@@ -20,7 +20,6 @@ let loadInterval = setInterval(() => {
     }
 }, 500);
 
-const version = "1.2";
 
 function setup() {
     $("#elQuestionFilterInput").attr("placeholder", "Search anime, song, artist or ANN ID");
@@ -48,7 +47,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Expand Search by ANN ID",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqExpandSearchANNID.user.js",
         description: `
             <p>Allows the user to search expand library by ANN ID in addition to searching by anime name, song name and artist</p>

@@ -19,11 +19,10 @@ if (typeof Listener === "undefined") return;
 
 /*** Common code to many scripts ***/
 //Register to Joseph's list
-const version = "1.5";
 const SCRIPT_INFO = {
         name: "AMQ Solo Chat Block",
         author: "RivenSkaye",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqSoloChatBlock.user.js",
         description: `
             <p>Hides the chat in Solo rooms, since it's useless anyway. Also allows for killing Ranked chat</p>

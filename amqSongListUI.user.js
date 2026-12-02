@@ -22,7 +22,6 @@ let loadInterval = setInterval(() => {
   }
 }, 500);
 
-const version = '3.8';
 let listWindow;
 let listWindowOpenButton;
 let listWindowTable;
@@ -1733,7 +1732,7 @@ function setup() {
   AMQ_addScriptData({
     name: 'Song List UI',
     author: 'TheJoseph98',
-    version: version,
+    version: GM_info.script.version,
     link: 'https://github.com/joske2865/AMQ-Scripts/raw/master/amqSongListUI.user.js',
     description: `
             <p>Creates a window which includes the song list table with song info such as song name, artist and the anime it's from</p>
