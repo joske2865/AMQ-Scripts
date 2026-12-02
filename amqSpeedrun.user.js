@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         AMQ Speedrun
 // @namespace    https://github.com/TheJoseph98
-// @version      1.3
+// @version      1.4
 // @description  Tracks guess times for each song, including total and average times
 // @author       TheJoseph98
-// @match        https://animemusicquiz.com/*
+// @match        https://*.animemusicquiz.com/*
 // @grant        none
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqScriptInfo.js
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqWindows.js
@@ -12,16 +12,16 @@
 // @updateURL    https://github.com/joske2865/AMQ-Scripts/raw/master/amqSpeedrun.user.js
 // ==/UserScript==
 
-// Wait until the LOADING... screen is hidden and load script
+"use strict";
 if (typeof Listener === "undefined") return;
+
 let loadInterval = setInterval(() => {
-    if ($("#loadingScreen").hasClass("hidden")) {
+    if (document.querySelector("#loadingScreen.hidden")) {
         clearInterval(loadInterval);
         setup();
     }
 }, 500);
 
-const version = "1.3";
 let fastestGuess = 999999;
 let slowestGuess = 0;
 let totalTime = 0;
@@ -36,8 +36,6 @@ let answerSubmitTime = 0;
 let autoSubmitFlag = true;
 let speedrunWindow;
 
-let oldWidth = $("#qpOptionContainer").width();
-$("#qpOptionContainer").width(oldWidth + 35);
 $("#qpOptionContainer > div").append($(`<div id="qpSpeedrun" class="clickAble qpOption"><i aria-hidden="true" class="fa fa-clock-o qpMenuItem"></i></div>`)
     .click(() => {
         if (speedrunWindow.isVisible()) {
@@ -299,7 +297,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Speedrun",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqSpeedrun.user.js",
         description: `
             <p>Adds a new window which can be accessed by clicking the clock icon in the top right while in a quiz which tracks how fast you guessed each song, including total time, average time, fastest time and more</p>

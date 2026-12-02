@@ -1,26 +1,26 @@
 // ==UserScript==
 // @name         AMQ Rig Tracker Lite
 // @namespace    https://github.com/TheJoseph98
-// @version      1.2
+// @version      1.3
 // @description  Rig tracker for AMQ, writes rig to scoreboard next to players' scores
 // @author       TheJoseph98
-// @match        https://animemusicquiz.com/*
+// @match        https://*.animemusicquiz.com/*
 // @grant        none
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqScriptInfo.js
 // @downloadURL  https://github.com/joske2865/AMQ-Scripts/raw/master/amqRigTrackerLite.user.js
 // @updateURL    https://github.com/joske2865/AMQ-Scripts/raw/master/amqRigTrackerLite.user.js
 // ==/UserScript==
 
-// Wait until the LOADING... screen is hidden and load script
+"use strict";
 if (typeof Listener === "undefined") return;
+
 let loadInterval = setInterval(() => {
-    if ($("#loadingScreen").hasClass("hidden")) {
+    if (document.querySelector("#loadingScreen.hidden")) {
         clearInterval(loadInterval);
         setup();
     }
 }, 500);
 
-const version = "1.2";
 let scoreboardReady = false;
 let playerDataReady = false;
 let playerData = {};
@@ -121,7 +121,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Rig Tracker Lite",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqRigTrackerLite.user.js",
         description: `
             <p>Counts how many times a certain player's list has appeared in a quiz and displays it next to each person's score</p>

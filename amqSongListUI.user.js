@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         AMQ Song List UI
 // @namespace    https://github.com/joske2865
-// @version      3.8
+// @version      3.9
 // @description  Adds a song list window, accessible with a button below song info while in quiz, each song in the list is clickable for extra information
 // @author       Joske
-// @match        https://animemusicquiz.com/*
+// @match        https://*.animemusicquiz.com/*
 // @grant        none
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqScriptInfo.js
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqWindows.js
@@ -13,16 +13,16 @@
 // @updateURL    https://github.com/joske2865/AMQ-Scripts/raw/master/amqSongListUI.user.js
 // ==/UserScript==
 
-// Wait until the LOADING... screen is hidden and load script
-if (typeof Listener === 'undefined') return;
+"use strict";
+if (typeof Listener === "undefined") return;
+
 let loadInterval = setInterval(() => {
-  if ($('#loadingScreen').hasClass('hidden')) {
+  if (document.querySelector("#loadingScreen.hidden")) {
     clearInterval(loadInterval);
     setup();
   }
 }, 500);
 
-const version = '3.8';
 let listWindow;
 let listWindowOpenButton;
 let listWindowTable;
@@ -228,8 +228,6 @@ function createListWindow() {
       trigger: 'hover',
     });
 
-  let oldWidth = $('#qpOptionContainer').width();
-  $('#qpOptionContainer').width(oldWidth + 35);
   $('#qpOptionContainer > div').append(listWindowOpenButton);
 
   listWindow.body.attr('id', 'listWindowBody');
@@ -1735,7 +1733,7 @@ function setup() {
   AMQ_addScriptData({
     name: 'Song List UI',
     author: 'TheJoseph98',
-    version: version,
+    version: GM_info.script.version,
     link: 'https://github.com/joske2865/AMQ-Scripts/raw/master/amqSongListUI.user.js',
     description: `
             <p>Creates a window which includes the song list table with song info such as song name, artist and the anime it's from</p>
@@ -2003,9 +2001,6 @@ function setup() {
         }
         .fromListHidden {
             width: 100%;
-        }
-        #qpOptionContainer {
-            z-index: 10;
         }
         #qpSongListButton {
             width: 30px;

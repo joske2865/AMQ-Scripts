@@ -1,26 +1,26 @@
 // ==UserScript==
 // @name         AMQ Rig Tracker
 // @namespace    https://github.com/TheJoseph98
-// @version      1.6
+// @version      1.7
 // @description  Rig tracker for AMQ, supports writing rig to chat for AMQ League games and writing rig to the scoreboard for general use (supports infinitely many players and all modes), many customisable options available
 // @author       TheJoseph98
-// @match        https://animemusicquiz.com/*
+// @match        https://*.animemusicquiz.com/*
 // @grant        none
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqScriptInfo.js
 // @downloadURL  https://github.com/joske2865/AMQ-Scripts/raw/master/amqRigTracker.user.js
 // @updateURL    https://github.com/joske2865/AMQ-Scripts/raw/master/amqRigTracker.user.js
 // ==/UserScript==
 
-// Wait until the LOADING... screen is hidden and load script
+"use strict";
 if (typeof Listener === "undefined") return;
+
 let loadInterval = setInterval(() => {
-    if ($("#loadingScreen").hasClass("hidden")) {
+    if (document.querySelector("#loadingScreen.hidden")) {
         clearInterval(loadInterval);
         setup();
     }
 }, 500);
 
-const version = "1.6";
 let scoreboardReady = false;
 let playerDataReady = false;
 let returningToLobby = false;
@@ -668,7 +668,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Rig Tracker",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqRigTracker.user.js",
         description: `
             <p>Rig tracker for AMQ counts how many times a certain player's list has appeared in a quiz, mainly created for AMQ League games to reduce the need for dedicated players who track the rig</p>

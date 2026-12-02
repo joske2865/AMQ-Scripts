@@ -1,29 +1,25 @@
 // ==UserScript==
 // @name         AMQ Solo Chat Block
 // @namespace    SkayeScripts
-// @version      1.5
+// @version      1.6
 // @description  Puts a nice image over the chat in solo and Ranked rooms, customizable. Improves overall performance in Ranked.
 // @author       Riven Skaye || FokjeM
-// @match        https://animemusicquiz.com/*
+// @match        https://*.animemusicquiz.com/*
 // @grant        none
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqScriptInfo.js
 // @downloadURL  https://github.com/joske2865/AMQ-Scripts/raw/master/amqSoloChatBlock.user.js
 // @updateURL    https://github.com/joske2865/AMQ-Scripts/raw/master/amqSoloChatBlock.user.js
 // ==/UserScript==
 
-// Make sure not to run on before the page is loaded
-if (!window.setupDocumentDone) return;
-
-// Don't do anything on the sign-in page
+"use strict";
 if (typeof Listener === "undefined") return;
 
 /*** Common code to many scripts ***/
 //Register to Joseph's list
-const version = "1.5";
 const SCRIPT_INFO = {
         name: "AMQ Solo Chat Block",
         author: "RivenSkaye",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqSoloChatBlock.user.js",
         description: `
             <p>Hides the chat in Solo rooms, since it's useless anyway. Also allows for killing Ranked chat</p>
@@ -46,17 +42,27 @@ function lobbyOpen(mutations, observer){
         mutation.oldValue == "text-center hidden" ? setTimeout(function(){lobbyBypass = false; changeChat();}, 50) : null;
     });
 }
-function rankedOpen(mutations, observer){
-    mutations.forEach((mutation) => {
-        (mutation.oldValue == "text-center hidden" && quiz.gameMode === "Ranked") ? setTimeout(changeChat, 50) : null;
-    })
+// Cover chat when opening a Ranked quiz with blocking enabled
+function rankedOpen(mutations){
+    if (quiz.gameMode !== "Ranked" || settings.getItem("BlockRankedChat") !== "true") return;
+    const opened = mutations.some(({ oldValue, target }) =>
+        oldValue?.split(/\s+/).includes("hidden") && !target.classList.contains("hidden")
+    );
+    if (opened) {
+        lobbyBypass = true;
+        changeChat();
+    }
 }
 // Create the observer for opening a lobby and start it. Listen for class changes on the object, since those signal hiding/showing it
 let lobbyObserver = new MutationObserver(lobbyOpen);
 lobbyObserver.observe($("#lobbyPage")[0], {attributes: true, attributeOldValue: true, characterDataOldValue: true, attributeFilter: ["class"]});
 // Fix for room hopping by invite. Requires using an event because there is no detectable difference within any existing objects.
 let switchGameListener = new Listener("Spectate Game", () => {
-    setTimeout(restoreChat, 100);
+    setTimeout(() => {
+        if (viewChanger.getCurrentView() === "quiz" && quiz.gameMode === "Ranked"
+            && settings.getItem("BlockRankedChat") === "true") return;
+        restoreChat();
+    }, 100);
 });
 
 //These are the default settings. Laevateinn should be bliss to everyone.
@@ -81,10 +87,9 @@ let user_ack = false;
 // The page loaded, so we move on to testing storage. Set settings or error out
 storageAvailable ? settings = window.localStorage : displayMessage("Browser Issue", "Your current browser or session does not support localStorage.\nGet a different browser or change applicable settings.");
 if(!settings) return; // Exit if we can't do anything
-// If we know someone wants Ranked dead, make sure they can spectate too
-let rankedObserver = settings.getItem("BlockRankedChat") ? settings.getItem("BlockRankedChat") == "true" ? new MutationObserver(rankedOpen) : null : null;
-// Hacky workaround to prevent crashes
-rankedObserver ? rankedObserver.observe($("#quizPage")[0], {attributes: true, attributeOldValue: true, characterDataOldValue: true, attributeFilter: ["class"]}) : null;
+// Check the current Ranked preference each time the quiz view opens
+let rankedObserver = new MutationObserver(rankedOpen);
+rankedObserver.observe($("#quizPage")[0], {attributes: true, attributeOldValue: true, attributeFilter: ["class"]});
 // Initialize some stuff and create DOM objects
 initSettingsWindow();
 
@@ -309,7 +314,7 @@ function initSettingsWindow(){
                                     <input type='checkbox' id='mhKillRankedChat'${settings.getItem("BlockRankedChat") ? settings.getItem("BlockRankedChat") == "true" ? " checked=''" : null : settings.setItem("BlockRankedChat", false)} />
                                     <label for='mhKillRankedChat'><i class="fa fa-check" aria-hidden="true"></i></label>
                                 </div>
-                                <p style='font-style: italic;'>Changing this applies immediately. Re-enter ranked to trigger.</p>
+                                <p style='font-style: italic;'>Applies the next time you enter Ranked.</p>
                             </div>
                             <div style='text-align: center;'>
                                 <h2 style='display: inline-block;'>No Chat Mode?</h2>
