@@ -11,10 +11,8 @@ Requires Tampermonkey browser extension (Greasemonkey doesn't work).
 
 Scripts:
 - [Song List UI](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqSongListUI.user.js)
-- ~[Song List](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqSongList.user.js)~ Deprecated, use Song List UI instead
 - [Rig Tracker](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqRigTracker.user.js)
 - [Rig Tracker Lite](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqRigTrackerLite.user.js)
-- ~[Team Randomizer](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqTeamRandomizer.user.js)~ Deprecated, teams are now an official game mode
 - [Dice Roller](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqDiceRoller.user.js)
 - [Dice Roller UI](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqDiceRollerUI.user.js)
 - [Speedrun](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqSpeedrun.user.js)
@@ -22,8 +20,6 @@ Scripts:
 - [Buzzer](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqBuzzer.user.js)
 - [Song Difficulty Counter](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqSongDifficultyCounter.user.js)
 - [Rewards Tracker](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqRewardsTracker.user.js)
-- [Expand Library Search by ANN ID](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqExpandSearchANNID.user.js)
-- [Short Sample Radio](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqShortSampleRadio.user.js)
 - [Solo Chat Block](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqSoloChatBlock.user.js)
 - [AMQ Room Browser Placement](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqRoomBrowserFix.user.js)
 
@@ -72,29 +68,6 @@ Features:
 Known bugs:
 - None
 
-### ~[Song List (amqSongList.user.js)](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqSongList.user.js)~
-
-~Adds a button which copies the current song info in JSON format to the user's clipboard, this button can be found at the top right of the quiz~
-
-~Features:~
-- ~Outputs each individual song info object to the browser's console~
-- ~Outputs the entire song list to the browser's console at the end of the game~
-- ~Copy JSON to clipboard button: copies the list in JSON format to the user's clipboard, which contains info such as:~
-  - ~The number of the song~
-  - ~Name of the song~
-  - ~Artist of the song~
-  - ~English and Romaji anime titles~
-  - ~Song type~
-  - ~ANN ID of the anime~
-  - ~Number of players who guessed the song~
-  - ~Number of total (active) players~
-  - ~Start sample of the song~
-  - ~Total length of the song~
-  - ~URLs for both the webm and mp3 (Host priority: catbox > animethemes > openings.moe, resolution priority for webm: 720p > 480p)~
-- ~Example of the JSON output: https://pastebin.com/LmD7k1pW (Note: this data can *not* be used with the [AMQ Song List Viewer](https://thejoseph98.github.io/AMQ-Song-List-Viewer/))~
-
-Deprecated, use Song List UI instead
-
 ### [Rig Tracker (amqRigTracker.user.js)](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqRigTracker.user.js)
 
 Counts how many times each person's list has appeared during a quiz (Note: only counts if the player has "Share Entries" enabled in their AMQ list settings)
@@ -138,15 +111,6 @@ Features:
 
 Known bugs:
 - None
-
-### ~[Team Randomizer (amqTeamRandomizer.user.js)](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqTeamRandomizer.user.js)~
-
-~Randomizes all players into teams of 2 and posts each team in chat. to use, type "/teams" in AMQ chat. Only works while in lobby (before the start of the quiz). Only randomizes the players (not spectators).~
-
-~Known bugs:~
-- ~None~
-
-Deprecated, teams are now an official game mode
 
 ### [Dice Roller (amqDiceRoller.user.js)](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqDiceRoller.user.js)
 
@@ -232,26 +196,6 @@ Features:
 
 Known bugs:
 - None
-
-### [Expand Library Search by ANN ID (amqSearchExpandANNID.user.js)](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqExpandSearchANNID.user.js)
-
-A simple script that allows you to search the Expand Library by ANN ID in addition to searching by anime, song or artist
-
-Known bugs:
-- None
-
-### [Short Sample Radio (amqShortSampleRadio.user.js)](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqShortSampleRadio.user.js)
-
-A simple script to help push your entire list down to 0-10% difficulty. Actually to 9% - 10% exactly as it only plays 10% - 100%. To use, click the nice button marked ASSR it adds. Only works with solo lobbies, errors out in public/multiplayer rooms.
-
-Features:
-- Repeatedly play 5s samples of all of your list matching the 10% - 100% difficulty setting
-- Stops only if the game ends unnaturally (disconnect, manual lobby vote, reload page, etc.)
-- Plays in batches of 20 songs to prevent AFK timeout
-- Warns you if no songs are left on your list
-
-Known bugs:
-- Shitty name, please propose something better
 
 ### [Solo Chat Block (amqSoloChatBlock.user.js)](https://github.com/TheJoseph98/AMQ-Scripts/raw/master/amqSoloChatBlock.user.js)
 

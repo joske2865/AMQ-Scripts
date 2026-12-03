@@ -1,26 +1,26 @@
 // ==UserScript==
 // @name         AMQ Buzzer
 // @namespace    https://github.com/TheJoseph98
-// @version      1.3
+// @version      1.4
 // @description  Mutes the song on the buzzer (Enter key on empty answer field) and displays time you buzzed in
 // @author       TheJoseph98
-// @match        https://animemusicquiz.com/*
+// @match        https://*.animemusicquiz.com/*
 // @grant        none
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqScriptInfo.js
 // @downloadURL  https://github.com/joske2865/AMQ-Scripts/raw/master/amqBuzzer.user.js
 // @updateURL    https://github.com/joske2865/AMQ-Scripts/raw/master/amqBuzzer.user.js
 // ==/UserScript==
 
-// Wait until the LOADING... screen is hidden and load script
+"use strict";
 if (typeof Listener === "undefined") return;
+
 let loadInterval = setInterval(() => {
-    if ($("#loadingScreen").hasClass("hidden")) {
+    if (document.querySelector("#loadingScreen.hidden")) {
         clearInterval(loadInterval);
         setup();
     }
 }, 500);
 
-const version = "1.3";
 let songStartTime = 0;
 let buzzerTime = 0;
 let isPlayer = false;
@@ -58,6 +58,13 @@ function formatTime(time) {
     return formattedTime;
 }
 
+// restore the current quiz volume after a buzz
+function restoreBuzzerVolume() {
+    if (!buzzed) return;
+    quizVolumeController.adjustVolume();
+    buzzed = false;
+}
+
 function setup() {
     let quizReadyListener = new Listener("quiz ready", data => {
         // reset the event listener
@@ -67,7 +74,7 @@ function setup() {
 
     let quizPlayNextSongListener = new Listener("play next song", data => {
         // reset the "buzzed" flag and get the start time on song start
-        buzzed = false;
+        restoreBuzzerVolume();
         songStartTime = Date.now();
     });
 
@@ -77,11 +84,7 @@ function setup() {
         if (!buzzed && isPlayer) {
             showBuzzMessage("N/A");
         }
-        // unmute only if the player muted the sound by buzzing and not by manually muting the song
-        if (buzzed) {
-            volumeController.muted = false;
-            volumeController.adjustVolume();
-        }
+        restoreBuzzerVolume();
     });
 
     answerHandler = function (event) {
@@ -91,8 +94,7 @@ function setup() {
             if ($(this).val() === "" && buzzed === false) {
                 buzzed = true;
                 buzzerTime = Date.now();
-                volumeController.muted = true;
-                volumeController.adjustVolume();
+                quizVideoController.setVolume(0);
                 showBuzzMessage(formatTime(buzzerTime - songStartTime));
             }
         }
@@ -105,7 +107,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Buzzer",
         author: "TheJoseph98 & Anopob",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqBuzzer.user.js",
         description: `
             <p>Adds a buzzer to AMQ, you activate it by pressing the Enter key in the empty answer field</p>

@@ -1,26 +1,26 @@
 // ==UserScript==
 // @name         AMQ Chat Timestamps
 // @namespace    https://github.com/TheJoseph98
-// @version      1.5
+// @version      1.6
 // @description  Adds timestamps to chat messages
 // @author       TheJoseph98
-// @match        https://animemusicquiz.com/*
+// @match        https://*.animemusicquiz.com/*
 // @grant        none
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqScriptInfo.js
 // @downloadURL  https://github.com/joske2865/AMQ-Scripts/raw/master/amqChatTimestamps.user.js
 // @updateURL    https://github.com/joske2865/AMQ-Scripts/raw/master/amqChatTimestamps.user.js
 // ==/UserScript==
 
-// Wait until the LOADING... screen is hidden and load script
+"use strict";
 if (typeof Listener === "undefined") return;
+
 let loadInterval = setInterval(() => {
-    if ($("#loadingScreen").hasClass("hidden")) {
+    if (document.querySelector("#loadingScreen.hidden")) {
         clearInterval(loadInterval);
         setup();
     }
 }, 500);
 
-const version = "1.5";
 
 function setup() {
     let gameChatNode = document.getElementById("gcMessageContainer");
@@ -64,7 +64,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Chat Timestamps",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqChatTimestamps.user.js",
         description: `<p>Adds a timestamp to chat messages indicating when the message was sent, this is based on your local system time</p>`
     });

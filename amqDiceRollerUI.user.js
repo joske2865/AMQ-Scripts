@@ -1,10 +1,10 @@
 // ==UserScript==
 // @name         AMQ Dice Roller UI
 // @namespace    https://github.com/TheJoseph98
-// @version      1.3
+// @version      1.4
 // @description  Adds a window where you can roll dice
 // @author       TheJoseph98
-// @match        https://animemusicquiz.com/*
+// @match        https://*.animemusicquiz.com/*
 // @grant        none
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqScriptInfo.js
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqWindows.js
@@ -12,16 +12,16 @@
 // @updateURL    https://github.com/joske2865/AMQ-Scripts/raw/master/amqDiceRollerUI.user.js
 // ==/UserScript==
 
-// Wait until the LOADING... screen is hidden and load script
+"use strict";
 if (typeof Listener === "undefined") return;
+
 let loadInterval = setInterval(() => {
-    if ($("#loadingScreen").hasClass("hidden")) {
+    if (document.querySelector("#loadingScreen.hidden")) {
         clearInterval(loadInterval);
         setup();
     }
 }, 500);
 
-const version = "1.3";
 let diceRolls = {};
 let diceWindow;
 let diceManagerWindow;
@@ -86,8 +86,6 @@ function createDiceWindow() {
 
     diceWindow.panels[2].panel.append($(`<span id="diceChoice"></span>`));
 
-    let oldWidth = $("#qpOptionContainer").width();
-    $("#qpOptionContainer").width(oldWidth + 35);
     $("#qpOptionContainer > div").append($(`<div id="qpDiceRoll" class="clickAble qpOption"><i aria-hidden="true" class="fa fa-cube qpMenuItem"></i></div>`)
         .click(function () {
             if(diceWindow.isVisible()) {
@@ -301,7 +299,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Dice Roller UI",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqDiceRollerUI.user.js",
         description: `
             <p>Adds a window where you can select a dice and roll a random value associated with that dice</p>

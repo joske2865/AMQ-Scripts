@@ -1,28 +1,28 @@
 // ==UserScript==
 // @name         AMQ Song Difficulty Counter
 // @namespace    https://github.com/TheJoseph98
-// @version      1.5
+// @version      1.6
 // @description  Counts the songs by individual difficulty, per song type
 // @author       TheJoseph98
 // @grant        GM_xmlhttpRequest
 // @connect      script.google.com
 // @connect      script.googleusercontent.com
-// @match        https://animemusicquiz.com/*
+// @match        https://*.animemusicquiz.com/*
 // @require      https://github.com/joske2865/AMQ-Scripts/raw/master/common/amqScriptInfo.js
 // @downloadURL  https://github.com/joske2865/AMQ-Scripts/raw/master/amqSongDifficultyCounter.user.js
 // @updateURL    https://github.com/joske2865/AMQ-Scripts/raw/master/amqSongDifficultyCounter.user.js
 // ==/UserScript==
 
-// Wait until the LOADING... screen is hidden and load script
+"use strict";
 if (typeof Listener === "undefined") return;
+
 let loadInterval = setInterval(() => {
-    if ($("#loadingScreen").hasClass("hidden")) {
+    if (document.querySelector("#loadingScreen.hidden")) {
         clearInterval(loadInterval);
         setup();
     }
 }, 500);
 
-const version = "1.5";
 let counting = false; // counting currently active
 let countingAdvanced = false; // counting currently active by years
 let autoCountAdvanced = false; // auto counting by years for 100+ songs active
@@ -68,7 +68,6 @@ let hostGameListener;
 let joinGameListener;
 let spectateGameListener;
 
-let buttonHidden = false;
 
 function createSongCounterModal() {
     let buttonHTML = $(`
@@ -351,24 +350,14 @@ function initializeRanges() {
     curType = 0;
 }
 
+// show both counting controls when counting starts
 function showCounterButton() {
-    $("#lbCounterButton").show();
-    if (buttonHidden) {
-        let oldWidth = $("#qpOptionContainer").width();
-        $("#qpOptionContainer").width(oldWidth + 35);
-        $("#qpStopCounter").show();
-        buttonHidden = false;
-    }
+    $("#lbCounterButton, #qpStopCounter").show();
 }
 
+// hide both counting controls when counting stops
 function hideCounterButton() {
-    $("#lbCounterButton").hide();
-    if (!buttonHidden) {
-        let oldWidth = $("#qpOptionContainer").width();
-        $("#qpOptionContainer").width(oldWidth - 35);
-        $("#qpStopCounter").hide();
-        buttonHidden = true;
-    }
+    $("#lbCounterButton, #qpStopCounter").hide();
 }
 
 // open the counter modal window
@@ -882,8 +871,6 @@ function setup() {
     createSongCounterModal();
 
     // stop counting button
-    let oldWidth = $("#qpOptionContainer").width();
-    $("#qpOptionContainer").width(oldWidth + 35);
     $("#qpOptionContainer > div").append($("<div></div>")
         .attr("id", "qpStopCounter")
         .attr("class", "clickAble qpOption")
@@ -987,7 +974,7 @@ function setup() {
     AMQ_addScriptData({
         name: "Song Difficulty Counter",
         author: "TheJoseph98",
-        version: version,
+        version: GM_info.script.version,
         link: "https://github.com/joske2865/AMQ-Scripts/raw/master/amqSongDifficultyCounter.user.js",
         description: `
             <p>Adds a counting tool that automatically counts the number of songs on each difficulty</p>
